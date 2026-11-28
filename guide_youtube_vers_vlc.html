@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YouTube vers VLC : mode d’emploi et réinstallation</title>
+<style>
+:root{--bg:#f6f7f9;--ink:#1b2230;--mut:#5a6577;--acc:#17606b;--line:#d9dee6;--code:#18202d;--codeink:#e6edf5;--th:#e8edf2}
+@media(prefers-color-scheme:dark){:root{--bg:#10151d;--ink:#e3e8ef;--mut:#9aa6b8;--acc:#6cc3cf;--line:#2a3342;--code:#0a0e14;--th:#1a2230}}
+html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.65 Charter,"Iowan Old Style",Georgia,serif;padding:env(safe-area-inset-top) 1rem 3rem}
+main{max-width:46rem;margin:0 auto}
+h1,h2,nav{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-size:1.9rem;line-height:1.2;margin:2rem 0 .3rem}
+h2{font-size:1.3rem;margin:2.4rem 0 .6rem;padding-left:.7rem;border-left:4px solid var(--acc)}
+.sub{color:var(--mut);margin:0 0 1rem}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-size:.92rem;margin:1rem 0}
+a{color:var(--acc)}
+code{font:.88em ui-monospace,Menlo,Consolas,monospace;background:var(--th);padding:.1em .35em;border-radius:4px;word-break:break-word;-webkit-user-select:all;user-select:all}
+li{margin:.4rem 0}
+.t{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;font:.9rem/1.45 system-ui,-apple-system,sans-serif;min-width:34rem;width:100%}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--th)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media print{body{background:#fff;color:#000}nav{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>YouTube vers VLC : mode d’emploi et réinstallation</h1>
+<p class="sub">Guide personnel, novembre 2026. Toucher une commande la sélectionne pour la copier.</p>
+<nav aria-label="Sommaire"><a href="#installer">Installer</a><a href="#usage">Utiliser</a><a href="#entretien">Entretien</a><a href="#depannage">Dépannage</a><a href="#recette">Recette du raccourci</a></nav>
+
+<h2>À quoi sert cet outil</h2>
+<p>Depuis l’app YouTube, on partage le lien d’une vidéo vers le raccourci « YouTube vers VLC ». Le raccourci demande à a-Shell de lire la vidéo, Gemini propose le titre, l’artiste, l’album, l’année et le genre, on corrige si besoin, puis l’audio est téléchargé en M4A, étiqueté et déposé dans VLC sous le nom « artiste - titre ».</p>
+<p>À utiliser uniquement avec des contenus dont on a le droit de récupérer l’audio (créations personnelles, licences libres, autorisation de l’ayant droit).</p>
+
+<h2>Les pièces du puzzle</h2>
+<div class="t"><table>
+<tr><th>Pièce</th><th>Rôle</th><th>Où la trouver</th></tr>
+<tr><td>Raccourcis</td><td>enchaîne les étapes</td><td>app iPhone, raccourci « YouTube vers VLC »</td></tr>
+<tr><td>a-Shell</td><td>exécute Python et yt-dlp</td><td>App Store, gratuite (version complète, pas « mini »)</td></tr>
+<tr><td>ytm.py</td><td>le script qui fait le travail</td><td>Fichiers &gt; Sur mon iPhone &gt; a-Shell</td></tr>
+<tr><td>cle_gemini.txt</td><td>la clé de l’IA Gemini</td><td>Fichiers &gt; Sur mon iPhone &gt; a-Shell</td></tr>
+<tr><td>dossier musique</td><td>fichiers de travail : info.json, url.txt, tags.txt, dernier.m4a</td><td>Fichiers &gt; Sur mon iPhone &gt; a-Shell &gt; musique</td></tr>
+<tr><td>installer_ytm.py</td><td>installe tout en une commande</td><td>à garder dans iCloud Drive</td></tr>
+<tr><td>VLC</td><td>le lecteur</td><td>App Store, gratuite</td></tr>
+</table></div>
+
+<h2>À faire maintenant pour être tranquille plus tard</h2>
+<ol>
+<li>Copier <strong>installer_ytm.py</strong> dans iCloud Drive (par exemple dans un dossier « YouTube vers VLC »). Il contient le script complet : c’est la seule pièce indispensable.</li>
+<li>Dans l’app Raccourcis, faire un appui long sur « YouTube vers VLC », puis <strong>Partager &gt; Copier le lien iCloud</strong>, et coller ce lien en bas de ce document ou dans une note.</li>
+<li>Noter que la clé Gemini se recrée gratuitement sur <strong>aistudio.google.com</strong> avec le compte Google. Elle ne se récupère pas depuis le raccourci.</li>
+<li>Garder une copie de ce guide avec installer_ytm.py.</li>
+</ol>
+
+<h2 id="installer">Installer sur un nouvel iPhone</h2>
+<ol>
+<li>Installer depuis l’App Store <strong>a-Shell</strong> (pas « a-Shell mini ») et <strong>VLC</strong>. Raccourcis est déjà présent.</li>
+<li>Réglages &gt; Général &gt; Clavier : désactiver <strong>Ponctuation intelligente</strong>. Sinon les guillemets deviennent courbes et cassent les commandes.</li>
+<li>Ouvrir VLC une fois, puis a-Shell une fois.</li>
+<li>Dans a-Shell, taper <code>echo test &gt; test.txt</code>. Cela fait apparaître le dossier « a-Shell » dans l’app Fichiers (Sur mon iPhone). S’il n’apparaît pas, quitter complètement Fichiers puis la rouvrir, ou redémarrer l’iPhone.</li>
+<li>Dans Fichiers, copier <strong>installer_ytm.py</strong> (depuis iCloud Drive) dans <strong>Sur mon iPhone &gt; a-Shell</strong>.</li>
+<li>Créer la clé Gemini : aller sur aistudio.google.com, se connecter avec le compte Google, choisir « Get API key », créer une clé et la <strong>copier</strong>.</li>
+<li>Dans a-Shell, taper <code>pip install yt-dlp mutagen</code>. Attendre le message « Successfully installed ».</li>
+<li>Dans a-Shell, taper <code>python3 installer_ytm.py</code>. L’installateur installe ytm.py, demande la clé (la coller, rien ne s’affiche), puis vérifie qu’elle est acceptée. Taper ensuite <code>clear</code> pour effacer l’écran.</li>
+<li>Importer le raccourci avec le lien iCloud noté plus haut. Si le lien est perdu, le recréer avec la recette en fin de document.</li>
+<li>Ouvrir le raccourci et <strong>re-sélectionner les dossiers</strong>, car iOS les lie à chaque appareil : les deux actions « Récupérer le fichier depuis a-Shell » (source a-Shell), l’action « Enregistrer … dans musique » et l’action « Enregistrer … dans VLC ». Accepter les autorisations demandées au premier lancement.</li>
+<li>Tester avec une vidéo dont on a le droit de récupérer l’audio.</li>
+</ol>
+
+<h2 id="usage">Utilisation au quotidien</h2>
+<ol>
+<li>Dans YouTube, <strong>Partager</strong> sur une vidéo, puis <strong>YouTube vers VLC</strong> (toucher « Plus » si besoin).</li>
+<li>a-Shell s’ouvre un instant. Si plus rien ne se passe, toucher <strong>◄ YouTube</strong> en haut à gauche : les questions s’affichent parfois dans l’app d’origine, derrière a-Shell.</li>
+<li>Vérifier ou corriger les cinq champs : titre, artiste, album, année, genre.</li>
+<li>Attendre la fin, puis ouvrir VLC. Si le morceau n’apparaît pas, quitter complètement VLC et le rouvrir.</li>
+</ol>
+
+<h2 id="entretien">Entretien</h2>
+<ul>
+<li><strong>Mettre à jour yt-dlp</strong> quand un téléchargement échoue d’un coup, ou tous les un à deux mois : dans a-Shell, <code>pip install -U yt-dlp</code>.</li>
+<li><strong>Changer la clé Gemini</strong> (par exemple si elle apparaît dans une capture d’écran) : en créer une nouvelle sur aistudio.google.com, supprimer l’ancienne, relancer <code>python3 installer_ytm.py</code> et répondre « n » à « La conserver ? ».</li>
+<li><strong>Mettre à jour le script</strong> : relancer <code>python3 installer_ytm.py</code> avec une version plus récente du fichier. L’ancien ytm.py est gardé sous le nom ytm.py.bak.</li>
+<li><strong>Ne jamais photographier</strong> un écran qui montre la clé.</li>
+</ul>
+
+<h2 id="depannage">Dépannage</h2>
+<div class="t"><table>
+<tr><th>Symptôme</th><th>Cause probable</th><th>Remède</th></tr>
+<tr><td>« ERREUR: téléchargement impossible »</td><td>YouTube a changé</td><td><code>pip install -U yt-dlp</code> dans a-Shell</td></tr>
+<tr><td>Album, année et genre vides</td><td>Gemini indisponible, ou clé refusée</td><td><code>cat ~/Documents/musique/gemini_erreur.txt</code> ; recréer la clé si elle est refusée ; si un nom de modèle est introuvable, faire mettre à jour la liste des modèles dans ytm.py</td></tr>
+<tr><td>Bannière « Le fichier n’existe pas » (info.json)</td><td>Le raccourci lit le fichier avant la fin du script</td><td>Rallonger de quelques secondes l’attente après la commande info</td></tr>
+<tr><td>Rien ne se passe après l’affichage du JSON dans a-Shell</td><td>Les questions sont affichées derrière a-Shell</td><td>Toucher ◄ YouTube en haut à gauche</td></tr>
+<tr><td>« ERREUR: usage » ou « command not found »</td><td>ytm.py absent ou ancien, ou commande coupée sur plusieurs lignes</td><td><code>ls ~/Documents</code> ; relancer l’installateur ; retaper la commande sur une seule ligne</td></tr>
+<tr><td>« tags.txt introuvable »</td><td>L’action « Enregistrer … dans musique » est mal réglée</td><td>Sous-chemin exactement <code>tags.txt</code>, contenu = le bloc Texte, dossier = musique</td></tr>
+<tr><td>« File musique/dernier.m4a not found »</td><td>Mauvaise action « Récupérer »</td><td>Utiliser l’action de <strong>Fichiers</strong> (icône de dossier bleu), source a-Shell, pas l’action orange d’a-Shell</td></tr>
+<tr><td>Morceau absent de VLC</td><td>VLC n’a pas rafraîchi sa liste, ou mauvais dossier</td><td>Quitter et rouvrir VLC ; vérifier Fichiers &gt; Sur mon iPhone &gt; VLC</td></tr>
+<tr><td>Titre contenant un <code>/</code></td><td>Le <code>/</code> est pris pour un sous-dossier</td><td>Retirer le <code>/</code> dans la question « Titre »</td></tr>
+<tr><td>Commande qui échoue avec des guillemets étranges</td><td>Ponctuation intelligente active</td><td>La désactiver dans Réglages &gt; Général &gt; Clavier</td></tr>
+</table></div>
+
+<h2 id="recette">Recette du raccourci (si le lien iCloud est perdu)</h2>
+<p>Nom : « YouTube vers VLC ». Option « Dans la feuille de partage » activée, type d’entrée : URL.</p>
+<ol>
+<li><strong>Recevoir l’entrée</strong> URL depuis la feuille de partage.</li>
+<li><strong>Définir la variable</strong> <code>url</code> sur <em>Entrée du raccourci</em>.</li>
+<li>a-Shell <strong>Exécuter la commande</strong> : <code>python3 ~/Documents/ytm.py info "</code> + variable <code>url</code> + <code>"</code> (sur une seule ligne). <em>Ouvrir l’application : oui</em>.</li>
+<li><strong>Attendre</strong> 8 à 10 secondes.</li>
+<li><strong>Récupérer le fichier depuis a-Shell</strong> (action Fichiers, icône bleue), chemin <code>musique/info.json</code>, <em>Erreur si introuvable</em> activé.</li>
+<li><strong>Obtenir le dictionnaire</strong> de ce fichier.</li>
+<li><strong>Définir la variable</strong> <code>infos</code> sur <em>Dictionnaire</em>.</li>
+<li>Pour chacun des cinq champs <code>titre</code>, <code>artiste</code>, <code>album</code>, <code>annee</code>, <code>genre</code> (toujours en minuscules) : <strong>Obtenir la valeur</strong> de la clé dans <code>infos</code>, puis <strong>Demander une entrée</strong> (texte, réponse par défaut = la valeur obtenue), puis <strong>Définir la variable</strong> du même nom sur la réponse.</li>
+<li>Action <strong>Texte</strong> avec cinq lignes, une variable par ligne : <code>titre</code>, <code>artiste</code>, <code>album</code>, <code>annee</code>, <code>genre</code>.</li>
+<li><strong>Enregistrer</strong> ce Texte dans a-Shell &gt; musique, <em>Demander où enregistrer</em> désactivé, sous-chemin <code>tags.txt</code>, <em>Écraser</em> activé.</li>
+<li>a-Shell <strong>Exécuter la commande</strong> : <code>python3 ~/Documents/ytm.py dl</code> (sur une seule ligne, sans variable ni guillemet).</li>
+<li><strong>Attendre</strong> 5 à 10 secondes.</li>
+<li><strong>Récupérer le fichier depuis a-Shell</strong> (action Fichiers, icône bleue), chemin <code>musique/dernier.m4a</code>, <em>Erreur si introuvable</em> activé.</li>
+<li><strong>Enregistrer</strong> ce Fichier dans VLC (Sur mon iPhone &gt; VLC), <em>Demander où enregistrer</em> désactivé, sous-chemin : variable <code>artiste</code> + <code> - </code> + variable <code>titre</code> + <code>.m4a</code>, <em>Écraser</em> activé.</li>
+<li><em>(Optionnel)</em> <strong>Afficher la notification</strong> « Ajouté à VLC : » + variable <code>titre</code>.</li>
+</ol>
+
+<h2>Pièges déjà rencontrés</h2>
+<ul>
+<li>Les variables doivent avoir exactement le même nom, en minuscules, partout.</li>
+<li>Ne pas mettre de <code>;</code> ni de retour à la ligne dans une commande a-Shell du raccourci.</li>
+<li>Ne pas passer de variables dans la commande <code>dl</code> : les tags passent par le fichier tags.txt.</li>
+<li>Pour l’action « Enregistrer », le sous-chemin sert de nom de fichier : n’y répéter ni le nom du dossier ni de <code>/</code>.</li>
+<li>Une action dont le champ est grisé n’est reliée à rien : retoucher le champ et choisir la variable.</li>
+</ul>
+
+<h2>Commandes utiles dans a-Shell</h2>
+<ul>
+<li><code>ls ~/Documents/musique</code> : voir les fichiers de travail.</li>
+<li><code>cat ~/Documents/musique/gemini_erreur.txt</code> : voir pourquoi Gemini n’a pas répondu.</li>
+<li><code>yt-dlp --version</code> : vérifier que yt-dlp est installé.</li>
+<li><code>python3 ~/Documents/ytm.py info "ADRESSE"</code> : tester la lecture d’une vidéo à la main.</li>
+</ul>
+
+<h2>Lien iCloud du raccourci</h2>
+<p>(à coller ici)</p>
+</main>
+</body>
+</html>
