@@ -44,16 +44,16 @@ th{background:var(--th)}
 <tr><td>ytm.py</td><td>le script qui fait le travail</td><td>Fichiers &gt; Sur mon iPhone &gt; a-Shell</td></tr>
 <tr><td>cle_gemini.txt</td><td>la clé de l’IA Gemini</td><td>Fichiers &gt; Sur mon iPhone &gt; a-Shell</td></tr>
 <tr><td>dossier musique</td><td>fichiers de travail : info.json, url.txt, tags.txt, dernier.m4a</td><td>Fichiers &gt; Sur mon iPhone &gt; a-Shell &gt; musique</td></tr>
-<tr><td>installer_ytm.py</td><td>installe tout en une commande</td><td>à garder dans iCloud Drive</td></tr>
+<tr><td>installer_ytm.py</td><td>installe tout en une commande</td><td>dépôt GitHub, téléchargé avec une commande</td></tr>
 <tr><td>VLC</td><td>le lecteur</td><td>App Store, gratuite</td></tr>
 </table></div>
 
 <h2>À faire maintenant pour être tranquille plus tard</h2>
 <ol>
-<li>Copier <strong>installer_ytm.py</strong> dans iCloud Drive (par exemple dans un dossier « YouTube vers VLC »). Il contient le script complet : c’est la seule pièce indispensable.</li>
-<li>Dans l’app Raccourcis, faire un appui long sur « YouTube vers VLC », puis <strong>Partager &gt; Copier le lien iCloud</strong>, et coller ce lien en bas de ce document ou dans une note.</li>
+<li>Le dépôt GitHub <strong>https://github.com/Olivier43120/YoutubeVersVLC</strong> est la source unique : il contient <strong>installer_ytm.py</strong> (le script complet est dedans) et ce guide. Il doit rester <strong>public</strong>, sinon la commande de téléchargement ne fonctionne plus. Il ne contient aucune clé.</li>
+<li>Ajouter au dépôt le raccourci lui-même : dans l’app Raccourcis, appui long sur « YouTube vers VLC », puis <strong>Partager &gt; Options &gt; Fichier</strong> (le menu peut varier), l’enregistrer dans Fichiers, et l’envoyer sur GitHub avec <strong>Add file &gt; Upload files</strong>. Je n’ai pas testé cette méthode : si l’import échoue, la recette en fin de guide permet de recréer le raccourci à la main.</li>
 <li>Noter que la clé Gemini se recrée gratuitement sur <strong>aistudio.google.com</strong> avec le compte Google. Elle ne se récupère pas depuis le raccourci.</li>
-<li>Garder une copie de ce guide avec installer_ytm.py.</li>
+<li>Retrouver ce guide sur un nouvel iPhone : ouvrir le dépôt dans Safari, ou activer GitHub Pages (Settings &gt; Pages, branche main) pour le lire comme une page à l’adresse https://olivier43120.github.io/YoutubeVersVLC/guide_youtube_vers_vlc.html (adresse non testée).</li>
 </ol>
 
 <h2 id="installer">Installer sur un nouvel iPhone</h2>
@@ -61,13 +61,12 @@ th{background:var(--th)}
 <li>Installer depuis l’App Store <strong>a-Shell</strong> (pas « a-Shell mini ») et <strong>VLC</strong>. Raccourcis est déjà présent.</li>
 <li>Réglages &gt; Général &gt; Clavier : désactiver <strong>Ponctuation intelligente</strong>. Sinon les guillemets deviennent courbes et cassent les commandes.</li>
 <li>Ouvrir VLC une fois, puis a-Shell une fois.</li>
-<li>Dans a-Shell, taper <code>echo test &gt; test.txt</code>. Cela fait apparaître le dossier « a-Shell » dans l’app Fichiers (Sur mon iPhone). S’il n’apparaît pas, quitter complètement Fichiers puis la rouvrir, ou redémarrer l’iPhone.</li>
-<li>Dans Fichiers, copier <strong>installer_ytm.py</strong> (depuis iCloud Drive) dans <strong>Sur mon iPhone &gt; a-Shell</strong>.<br>
-<strong>Variante GitHub</strong> (dépôt https://github.com/Olivier43120/YoutubeVersVLC) : dans a-Shell, taper <code>curl -L -o installer_ytm.py https://raw.githubusercontent.com/Olivier43120/YoutubeVersVLC/main/installer_ytm.py</code>, puis <code>head -1 installer_ytm.py</code>. Si la ligne affichée est <code>#!/usr/bin/env python3</code>, c’est bon. Si elle affiche <code>404: Not Found</code>, le dépôt est privé ou l’adresse est fausse : ouvrir plutôt le fichier dans Safari connecté à GitHub, toucher <strong>Raw</strong>, l’enregistrer dans Fichiers, puis le copier dans a-Shell.</li>
+<li>Dans a-Shell, taper <code>echo test &gt; test.txt</code>. Cela fait apparaître le dossier « a-Shell » dans l’app Fichiers (Sur mon iPhone) ; il servira à régler le raccourci. S’il n’apparaît pas, quitter complètement Fichiers puis la rouvrir, ou redémarrer l’iPhone.</li>
+<li>Télécharger l’installateur depuis GitHub : dans a-Shell, taper <code>curl -L -o installer_ytm.py https://raw.githubusercontent.com/Olivier43120/YoutubeVersVLC/main/installer_ytm.py</code>, puis <code>head -1 installer_ytm.py</code>. Si la ligne affichée est <code>#!/usr/bin/env python3</code>, c’est bon. Si elle affiche <code>404: Not Found</code>, le dépôt est privé ou l’adresse est fausse : ouvrir plutôt le fichier dans Safari connecté à GitHub, toucher <strong>Raw</strong>, l’enregistrer dans Fichiers, puis le copier dans a-Shell.</li>
 <li>Créer la clé Gemini : aller sur aistudio.google.com, se connecter avec le compte Google, choisir « Get API key », créer une clé et la <strong>copier</strong>.</li>
 <li>Dans a-Shell, taper <code>pip install yt-dlp mutagen</code>. Attendre le message « Successfully installed ».</li>
 <li>Dans a-Shell, taper <code>python3 installer_ytm.py</code>. L’installateur installe ytm.py, demande la clé (la coller, rien ne s’affiche), puis vérifie qu’elle est acceptée. Taper ensuite <code>clear</code> pour effacer l’écran.</li>
-<li>Importer le raccourci avec le lien iCloud noté plus haut. Si le lien est perdu, le recréer avec la recette en fin de document.</li>
+<li>Importer le raccourci : télécharger son fichier depuis le dépôt (Download raw file), puis l’ouvrir depuis Fichiers, ce qui propose de l’ajouter à Raccourcis. S’il n’y en a pas, ou si l’import échoue, le recréer avec la recette en fin de document.</li>
 <li>Ouvrir le raccourci et <strong>re-sélectionner les dossiers</strong>, car iOS les lie à chaque appareil : les deux actions « Récupérer le fichier depuis a-Shell » (source a-Shell), l’action « Enregistrer … dans musique » et l’action « Enregistrer … dans VLC ». Accepter les autorisations demandées au premier lancement.</li>
 <li>Tester avec une vidéo dont on a le droit de récupérer l’audio.</li>
 </ol>
@@ -84,7 +83,7 @@ th{background:var(--th)}
 <ul>
 <li><strong>Mettre à jour yt-dlp</strong> quand un téléchargement échoue d’un coup, ou tous les un à deux mois : dans a-Shell, <code>pip install -U yt-dlp</code>.</li>
 <li><strong>Changer la clé Gemini</strong> (par exemple si elle apparaît dans une capture d’écran) : en créer une nouvelle sur aistudio.google.com, supprimer l’ancienne, relancer <code>python3 installer_ytm.py</code> et répondre « n » à « La conserver ? ».</li>
-<li><strong>Mettre à jour le script</strong> : relancer <code>python3 installer_ytm.py</code> avec une version plus récente du fichier. L’ancien ytm.py est gardé sous le nom ytm.py.bak.</li>
+<li><strong>Mettre à jour le script</strong> : télécharger de nouveau installer_ytm.py depuis GitHub (même commande curl qu’à l’installation), puis relancer <code>python3 installer_ytm.py</code>. L’ancien ytm.py est gardé sous le nom ytm.py.bak.</li>
 <li><strong>Ne jamais photographier</strong> un écran qui montre la clé.</li>
 </ul>
 
@@ -103,7 +102,7 @@ th{background:var(--th)}
 <tr><td>Commande qui échoue avec des guillemets étranges</td><td>Ponctuation intelligente active</td><td>La désactiver dans Réglages &gt; Général &gt; Clavier</td></tr>
 </table></div>
 
-<h2 id="recette">Recette du raccourci (si le lien iCloud est perdu)</h2>
+<h2 id="recette">Recette du raccourci (si le fichier du raccourci n’est pas disponible)</h2>
 <p>Nom : « YouTube vers VLC ». Option « Dans la feuille de partage » activée, type d’entrée : URL.</p>
 <ol>
 <li><strong>Recevoir l’entrée</strong> URL depuis la feuille de partage.</li>
@@ -140,8 +139,8 @@ th{background:var(--th)}
 <li><code>python3 ~/Documents/ytm.py info "ADRESSE"</code> : tester la lecture d’une vidéo à la main.</li>
 </ul>
 
-<h2>Lien iCloud du raccourci</h2>
-<p>(à coller ici)</p>
+<h2>Adresses du dépôt</h2>
+<p>Dépôt : https://github.com/Olivier43120/YoutubeVersVLC<br>Installateur : https://raw.githubusercontent.com/Olivier43120/YoutubeVersVLC/main/installer_ytm.py</p>
 </main>
 </body>
 </html>
