@@ -62,7 +62,8 @@ th{background:var(--th)}
 <li>Réglages &gt; Général &gt; Clavier : désactiver <strong>Ponctuation intelligente</strong>. Sinon les guillemets deviennent courbes et cassent les commandes.</li>
 <li>Ouvrir VLC une fois, puis a-Shell une fois.</li>
 <li>Dans a-Shell, taper <code>echo test &gt; test.txt</code>. Cela fait apparaître le dossier « a-Shell » dans l’app Fichiers (Sur mon iPhone). S’il n’apparaît pas, quitter complètement Fichiers puis la rouvrir, ou redémarrer l’iPhone.</li>
-<li>Dans Fichiers, copier <strong>installer_ytm.py</strong> (depuis iCloud Drive) dans <strong>Sur mon iPhone &gt; a-Shell</strong>.</li>
+<li>Dans Fichiers, copier <strong>installer_ytm.py</strong> (depuis iCloud Drive) dans <strong>Sur mon iPhone &gt; a-Shell</strong>.<br>
+<strong>Variante GitHub</strong> (dépôt https://github.com/Olivier43120/YoutubeVersVLC) : dans a-Shell, taper <code>curl -L -o installer_ytm.py https://raw.githubusercontent.com/Olivier43120/YoutubeVersVLC/main/installer_ytm.py</code>, puis <code>head -1 installer_ytm.py</code>. Si la ligne affichée est <code>#!/usr/bin/env python3</code>, c’est bon. Si elle affiche <code>404: Not Found</code>, le dépôt est privé ou l’adresse est fausse : ouvrir plutôt le fichier dans Safari connecté à GitHub, toucher <strong>Raw</strong>, l’enregistrer dans Fichiers, puis le copier dans a-Shell.</li>
 <li>Créer la clé Gemini : aller sur aistudio.google.com, se connecter avec le compte Google, choisir « Get API key », créer une clé et la <strong>copier</strong>.</li>
 <li>Dans a-Shell, taper <code>pip install yt-dlp mutagen</code>. Attendre le message « Successfully installed ».</li>
 <li>Dans a-Shell, taper <code>python3 installer_ytm.py</code>. L’installateur installe ytm.py, demande la clé (la coller, rien ne s’affiche), puis vérifie qu’elle est acceptée. Taper ensuite <code>clear</code> pour effacer l’écran.</li>
